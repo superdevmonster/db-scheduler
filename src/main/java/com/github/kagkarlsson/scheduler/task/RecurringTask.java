@@ -15,27 +15,23 @@
  */
 package com.github.kagkarlsson.scheduler.task;
 
+import com.github.kagkarlsson.scheduler.Scheduler;
 import com.github.kagkarlsson.scheduler.task.CompletionHandler.OnCompleteReschedule;
 import com.github.kagkarlsson.scheduler.task.DeadExecutionHandler.RescheduleDeadExecution;
 
 import java.time.LocalDateTime;
 
-public abstract class RecurringTask extends Task {
+public abstract class RecurringTask extends Task implements OnStartup {
 
 	public static final String INSTANCE = "recurring";
-	private final Schedule schedule;
 
 	public RecurringTask(String name, Schedule schedule) {
 		super(name, new OnCompleteReschedule(schedule), new RescheduleDeadExecution());
-		this.schedule = schedule;
 	}
 
-	public Schedule getSchedule() {
-		return schedule;
-	}
-
-	public LocalDateTime getInitialExecutionTime() {
-		return LocalDateTime.now();
+	@Override
+	public void onStartup(Scheduler scheduler) {
+		scheduler.scheduleForExecution(LocalDateTime.now(), this.instance(INSTANCE));
 	}
 
 }
