@@ -3,14 +3,16 @@ package com.github.kagkarlsson.scheduler.task.schedule;
 import org.hamcrest.CoreMatchers;
 import org.junit.Test;
 
+import java.util.Optional;
+
 import static com.github.kagkarlsson.scheduler.task.schedule.ScheduleParsersHelper.ANY_SCHEDULE_STRING;
 import static com.github.kagkarlsson.scheduler.task.schedule.ScheduleParsersHelper.DAILY;
 import static com.github.kagkarlsson.scheduler.task.schedule.ScheduleParsersHelper.DAILY_PARSER;
 import static com.github.kagkarlsson.scheduler.task.schedule.ScheduleParsersHelper.FIXED_DELAY;
 import static com.github.kagkarlsson.scheduler.task.schedule.ScheduleParsersHelper.FIXED_DELAY_PARSER;
 import static com.github.kagkarlsson.scheduler.task.schedule.ScheduleParsersHelper.THROWING_PARSER;
-import static com.github.kagkarlsson.scheduler.task.schedule.ScheduleParsersHelper.assertParsableSchedule;
-import static com.github.kagkarlsson.scheduler.task.schedule.ScheduleParsersHelper.assertUnrecognizableSchedule;
+import static com.github.kagkarlsson.scheduler.task.schedule.ScheduleParsersHelper.assertScheduleNotPresent;
+import static com.github.kagkarlsson.scheduler.task.schedule.ScheduleParsersHelper.assertSchedulePresent;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.junit.Assert.assertEquals;
@@ -28,7 +30,7 @@ public class CompositeParserTest {
 
     @Test
     public void fails_when_no_successful_parsers() {
-        assertUnrecognizableSchedule(CompositeParser.of(THROWING_PARSER), ANY_SCHEDULE_STRING);
+        assertScheduleNotPresent(CompositeParser.of(THROWING_PARSER), ANY_SCHEDULE_STRING);
     }
 
     @Test
@@ -40,7 +42,7 @@ public class CompositeParserTest {
     @Test
     public void examples_should_be_parsable() {
         Parser parser = CompositeParser.of(DAILY_PARSER, FIXED_DELAY_PARSER);
-        parser.examples().forEach(it -> assertParsableSchedule(parser, it));
+        parser.examples().forEach(it -> assertSchedulePresent(parser, it));
     }
 
     @Test
@@ -52,7 +54,7 @@ public class CompositeParserTest {
     }
 
     static void assertParsingResult(Schedule expected, Parser... parsers) {
-        assertEquals(expected, CompositeParser.of(parsers).parse(ANY_SCHEDULE_STRING));
+        assertEquals(Optional.of(expected), CompositeParser.of(parsers).parse(ANY_SCHEDULE_STRING));
     }
 
     static void assertUnableToCreateParser(Parser... parsers) {
