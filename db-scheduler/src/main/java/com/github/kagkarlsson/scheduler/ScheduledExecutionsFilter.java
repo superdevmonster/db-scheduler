@@ -15,24 +15,26 @@
  */
 package com.github.kagkarlsson.scheduler;
 
+import java.util.Optional;
+
 public class ScheduledExecutionsFilter {
 
-    private final boolean includePicked;
+    private Boolean pickedValue;
 
-    private ScheduledExecutionsFilter(boolean includePicked) {
-        this.includePicked = includePicked;
+    private ScheduledExecutionsFilter() {
     }
 
     public static ScheduledExecutionsFilter all() {
-        return new ScheduledExecutionsFilter(true);
+        return new ScheduledExecutionsFilter();
     }
 
-    public static ScheduledExecutionsFilter excludePicked() {
-        return new ScheduledExecutionsFilter(false);
+    public ScheduledExecutionsFilter withPicked(boolean pickedValue) {
+        this.pickedValue = pickedValue;
+        return this;
     }
 
-    public boolean getIncludePicked() {
-        return includePicked;
+    public Optional<Boolean> getPickedValue() {
+        return Optional.ofNullable(pickedValue);
     }
 
 }
