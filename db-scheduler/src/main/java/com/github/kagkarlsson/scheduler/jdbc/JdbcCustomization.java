@@ -24,4 +24,12 @@ public interface JdbcCustomization {
     void setInstant(PreparedStatement p, int index, Instant value) throws SQLException;
 
     Instant getInstant(ResultSet rs, String columnName) throws SQLException;
+
+    default boolean supportsExplicitQueryLimitPart() {
+        return false;
+    }
+
+    default String getQueryLimitPart(int limit) {
+        return "";
+    }
 }
