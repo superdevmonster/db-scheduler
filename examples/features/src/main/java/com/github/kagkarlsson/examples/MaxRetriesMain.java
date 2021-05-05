@@ -5,6 +5,7 @@ import com.github.kagkarlsson.examples.helpers.ExampleHelpers;
 import com.github.kagkarlsson.scheduler.Scheduler;
 import com.github.kagkarlsson.scheduler.task.ExecutionComplete;
 import com.github.kagkarlsson.scheduler.task.ExecutionOperations;
+import com.github.kagkarlsson.scheduler.task.FailureHandler;
 import com.github.kagkarlsson.scheduler.task.helper.OneTimeTask;
 import com.github.kagkarlsson.scheduler.task.helper.Tasks;
 
@@ -22,17 +23,11 @@ public class MaxRetriesMain extends Example {
     public void run(DataSource dataSource) {
 
         OneTimeTask<Void> failingTask = Tasks.oneTime("max_retries_task")
-            .onFailure((ExecutionComplete executionComplete, ExecutionOperations<Void> executionOperations) -> {
-
-                if (executionComplete.getExecution().consecutiveFailures > 3) {
-                    System.out.println("Execution has failed " + executionComplete.getExecution().consecutiveFailures + " times. Cancelling execution.");
-                    executionOperations.stop();
-                } else {
+            .onFailure(new FailureHandler.MaxRetriesFailureHandler<>(3, (executionComplete, executionOperations) -> {
                     // try again in 1 second
                     System.out.println("Execution has failed " + executionComplete.getExecution().consecutiveFailures + " times. Trying again in a bit...");
                     executionOperations.reschedule(executionComplete, Instant.now().plusSeconds(1));
-                }
-            })
+            }))
             .execute((taskInstance, executionContext) -> {
                 throw new RuntimeException("simulated task exception");
             });
