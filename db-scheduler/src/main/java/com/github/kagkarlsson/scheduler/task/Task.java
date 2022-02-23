@@ -25,6 +25,8 @@ public interface Task<T> extends ExecutionHandler<T> {
     TaskInstance<T> instance(String id);
     TaskInstance<T> instance(String id, T data);
 
+    default TaskInstanceId instanceId(String id) {  return TaskInstanceId.of(getName(), id); };
+
     SchedulableInstance<T> schedulableInstance(String id);
     SchedulableInstance<T> schedulableInstance(String id, T data);
 
