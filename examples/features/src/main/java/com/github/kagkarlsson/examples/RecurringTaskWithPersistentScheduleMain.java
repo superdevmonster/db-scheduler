@@ -17,12 +17,14 @@ package com.github.kagkarlsson.examples;
 
 import com.github.kagkarlsson.examples.helpers.Example;
 import com.github.kagkarlsson.scheduler.Scheduler;
+import com.github.kagkarlsson.scheduler.task.helper.PlainScheduleAndData;
 import com.github.kagkarlsson.scheduler.task.helper.RecurringTaskWithPersistentSchedule;
 import com.github.kagkarlsson.scheduler.task.helper.ScheduleAndData;
 import com.github.kagkarlsson.scheduler.task.helper.Tasks;
 import com.github.kagkarlsson.scheduler.task.schedule.CronSchedule;
 import com.github.kagkarlsson.scheduler.task.schedule.PersistentCronSchedule;
 import com.github.kagkarlsson.scheduler.task.schedule.Schedule;
+import com.github.kagkarlsson.scheduler.task.schedule.Schedules;
 
 import javax.sql.DataSource;
 import java.time.Duration;
@@ -37,8 +39,8 @@ public class RecurringTaskWithPersistentScheduleMain extends Example {
     @Override
     public void run(DataSource dataSource) {
 
-        final RecurringTaskWithPersistentSchedule<PersistentCronSchedule> task =
-            Tasks.recurringWithPersistentSchedule("dynamic-recurring-task", PersistentCronSchedule.class)
+        final RecurringTaskWithPersistentSchedule<PlainScheduleAndData> task =
+            Tasks.recurringWithPersistentSchedule("dynamic-recurring-task", PlainScheduleAndData.class)
                 .execute((taskInstance, executionContext) -> {
                     System.out.println("Instance: '" + taskInstance.getId() + "' ran using persistent schedule: " + taskInstance.getData().getSchedule());
                 });
@@ -52,8 +54,8 @@ public class RecurringTaskWithPersistentScheduleMain extends Example {
         scheduler.start();
         sleep(2_000);
 
-        scheduler.schedule(task.schedulableInstance("id1", new PersistentCronSchedule("0/6 * * * * ?")));
-        scheduler.schedule(task.schedulableInstance("id2", new PersistentCronSchedule("3/6 * * * * ?")));
+        scheduler.schedule(task.schedulableInstance("id1", new PlainScheduleAndData(Schedules.fixedDelay(Duration.ofSeconds(1)))));
+        scheduler.schedule(task.schedulableInstance("id2", new PlainScheduleAndData(Schedules.fixedDelay(Duration.ofSeconds(6)))));
     }
 
 }
