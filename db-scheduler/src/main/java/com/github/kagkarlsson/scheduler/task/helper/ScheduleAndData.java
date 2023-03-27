@@ -24,7 +24,7 @@ public interface ScheduleAndData extends Serializable {
     Schedule getSchedule();
     Object getData();
 
-    default PlainScheduleAndData of(Schedule schedule, Object data) {
+    static PlainScheduleAndData of(Schedule schedule, Object data) {
         return new PlainScheduleAndData(schedule, data);
     }
 }
