@@ -21,7 +21,7 @@
     <java8-matchers.version>1.6</java8-matchers.version>
     <equals-verifier.version>4.5.2</equals-verifier.version>
     <bytebuddy.version>1.18.17</bytebuddy.version>
-    <zonky-pg-embedded.version>2.2.2</zonky-pg-embedded.version>
+    <zonky-pg-embedded.version>2.2.3</zonky-pg-embedded.version>
     <zonky-pg-binaries.version>18.6.0</zonky-pg-binaries.version>
     <slf4j.version>1.7.36</slf4j.version>
     <assertj.version>3.27.7</assertj.version>
@@ -334,7 +334,7 @@
     <dependency>
       <groupId>com.microsoft.sqlserver</groupId>
       <artifactId>mssql-jdbc</artifactId>
-      <version>13.6.2.jre8</version>
+      <version>13.6.3.jre8</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -346,7 +346,7 @@
     <dependency>
       <groupId>org.mariadb.jdbc</groupId>
       <artifactId>mariadb-java-client</artifactId>
-      <version>3.5.11</version>
+      <version>4.0.0</version>
       <scope>test</scope>
     </dependency>
 
